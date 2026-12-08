@@ -113,7 +113,8 @@ def solve_case(items, W):
 
 
 def main():
-    in_dir = "/input"
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = os.listdir(in_dir)
     name = names[0]
     with open(os.path.join(in_dir, name), "rb") as f:
@@ -132,8 +133,8 @@ def main():
                 items.append((w, v))
         out.append(str(solve_case(items, W)))
     stem = name[:-3] if name.endswith(".in") else name
-    os.makedirs("/output", exist_ok=True)
-    with open(os.path.join("/output", stem + ".out"), "w") as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, stem + ".out"), "w") as f:
         f.write("\n".join(out))
         f.write("\n")
 
